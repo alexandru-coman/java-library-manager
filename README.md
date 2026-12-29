@@ -22,7 +22,7 @@ This system provides a seamless and scalable approach to managing library operat
 ## 🛠️ Tech Stack
 
 * **Language:** Core Java
-* **Database Access:** JDBC
+* **Database:** H2 (embedded), through JDBC
 * **Design Patterns:** DAO (Data Access Object), Singleton
 * **Principles:** Object-Oriented Programming (Inheritance, Polymorphism), Clean Code, High Cohesion, Low Coupling
 
@@ -32,28 +32,33 @@ The application is built on a strict **Layered Architecture** to enforce separat
 
 - `models/` - Domain entities capturing the core business objects (`Book`, `EBook`, `Member`, `Borrowing`, etc.).
 - `dao/` - Data Access Objects responsible for persistent storage and database communication.
-- `services/` - Business logic layer encapsulating core operations and validation.
+- `services/` - Business logic and validation, plus `AuditService`, which logs operations to `audit.csv`.
 - `main/` - The presentation/entry point orchestrating the user interactions.
 - `config/` - System configuration and database connection settings.
-- `audit/` - Custom audit logging mechanism.
 
 ## ⚙️ Setup & Installation
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/Java-Library-Manager.git
-   cd Java-Library-Manager
+   git clone https://github.com/alexandru-coman/java-library-manager.git
+   cd java-library-manager
    ```
 
-2. **Database Configuration:**
-   - Set up your database environment.
-   - Configure JDBC connection settings in the `config/` directory.
+2. **Compile** (JDK 21; the H2 driver is in `lib/`):
+   ```bash
+   javac -d out -cp lib/h2-2.3.232.jar $(find src -name "*.java")
+   ```
 
-3. **Open the Project:**
-   - Import the project into your preferred IDE (e.g., IntelliJ IDEA, Eclipse).
+3. **Run** one of the demos:
+   ```bash
+   java -cp "out:lib/h2-2.3.232.jar" main.Main          # in-memory library
+   java -cp "out:lib/h2-2.3.232.jar" main.DatabaseDemo  # data stored in H2
+   java -cp "out:lib/h2-2.3.232.jar" main.AuditDemo     # audit log
+   ```
+   On Windows, use `;` instead of `:` in the classpath.
 
-4. **Run the Application:**
-   - Execute the `Main` class located in the `src/main` package.
+The database is an H2 file in `data/`, so there is nothing to install or configure. In IntelliJ IDEA, open the folder and add `lib/h2-2.3.232.jar` as a library.
 
 ## 📝 License
-This project is open-source and available for educational purposes.
+
+[MIT](./LICENSE)
