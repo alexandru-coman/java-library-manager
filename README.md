@@ -7,34 +7,31 @@
 
 ## 📖 Overview
 
-Engineered a modular enterprise application using core Java and JDBC, following strict layered architecture. Implemented Design Patterns (DAO, Singleton) for robust database persistence and built a custom audit logging system. Applied Clean Code principles and advanced OOP concepts (Inheritance, Polymorphism) to ensure high cohesion and low coupling.
-
-This system provides a seamless and scalable approach to managing library operations, including book inventory, e-book handling, member registration, and borrowing workflows.
+A library management app in plain Java. It keeps track of books, e-books, authors, members and borrowings, and stores them in an embedded H2 database through JDBC. There is no framework: the layers, the DAOs and the audit log are written by hand.
 
 ## ✨ Features
 
-* **Book & Inventory Management:** Comprehensive tracking of physical books and e-books.
-* **Member Registration:** Robust member lifecycle and record management.
-* **Borrowing Workflow:** Advanced borrowing system tracking due dates and active loans.
-* **Custom Audit Logging:** Integrated custom logging mechanism to trace critical operations and maintain data integrity.
-* **Database Persistence:** Reliable and structured data handling via DAO and JDBC.
+* **Books and e-books:** add, update, delete, list and search by title.
+* **Members:** add, update, delete and list.
+* **Borrowing:** borrow and return books, with a 14-day due date, active loans and each member's history.
+* **Statistics:** the most popular books, by number of borrowings.
+* **Audit log:** each operation is written with a timestamp to `audit.csv`.
 
 ## 🛠️ Tech Stack
 
-* **Language:** Core Java
+* **Language:** Java 21
 * **Database:** H2 (embedded), through JDBC
-* **Design Patterns:** DAO (Data Access Object), Singleton
-* **Principles:** Object-Oriented Programming (Inheritance, Polymorphism), Clean Code, High Cohesion, Low Coupling
+* **Design patterns:** DAO, Singleton
 
 ## 🏗️ Architecture
 
-The application is built on a strict **Layered Architecture** to enforce separation of concerns:
+The code is split into layers:
 
-- `models/` - Domain entities capturing the core business objects (`Book`, `EBook`, `Member`, `Borrowing`, etc.).
-- `dao/` - Data Access Objects responsible for persistent storage and database communication.
-- `services/` - Business logic and validation, plus `AuditService`, which logs operations to `audit.csv`.
-- `main/` - The presentation/entry point orchestrating the user interactions.
-- `config/` - System configuration and database connection settings.
+- `models/` - domain classes (`Book`, `EBook`, `Member`, `Borrowing` and others).
+- `dao/` - one class per table, with the SQL for reading and writing it.
+- `services/` - business logic, plus `AuditService`, which writes `audit.csv`.
+- `main/` - runnable demos.
+- `config/` - the database connection and table creation.
 
 ## ⚙️ Setup & Installation
 
